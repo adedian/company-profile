@@ -764,6 +764,26 @@ return array (
       2 => 1200,
     ),
   ),
+  'hme-install-carry' => 
+  array (
+    0 => 1024,
+    1 => 768,
+    2 => 
+    array (
+      0 => 480,
+      1 => 800,
+    ),
+  ),
+  'hme-install-clamp' => 
+  array (
+    0 => 1024,
+    1 => 576,
+    2 => 
+    array (
+      0 => 480,
+      1 => 800,
+    ),
+  ),
   'hme-mitra-saruta' => 
   array (
     0 => 1400,
@@ -1042,6 +1062,53 @@ return array (
     2 => 
     array (
       0 => 480,
+    ),
+  ),
+  'hme-survey-breaker' => 
+  array (
+    0 => 720,
+    1 => 1280,
+    2 => 
+    array (
+      0 => 480,
+    ),
+  ),
+  'hme-survey-measure' => 
+  array (
+    0 => 720,
+    1 => 1280,
+    2 => 
+    array (
+      0 => 480,
+    ),
+  ),
+  'hme-survey-roof' => 
+  array (
+    0 => 720,
+    1 => 1280,
+    2 => 
+    array (
+      0 => 480,
+    ),
+  ),
+  'hme-survey-walk' => 
+  array (
+    0 => 960,
+    1 => 1280,
+    2 => 
+    array (
+      0 => 480,
+      1 => 800,
+    ),
+  ),
+  'hme-team-install' => 
+  array (
+    0 => 1346,
+    1 => 707,
+    2 => 
+    array (
+      0 => 480,
+      1 => 800,
     ),
   ),
   'hme-zhang' => 

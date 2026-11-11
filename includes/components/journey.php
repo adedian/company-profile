@@ -41,27 +41,25 @@ for ($k = 0; $k <= 48; $k++) {
 }
 $spark = ['line' => trim($line), 'area' => trim($line) . ' L300 80 L0 80 Z'];
 
-// photos of every stage for the list layout: the photos that start in the stage; a stage that has none reuses the photo that is
-// still on screen from the stage before (stage 2 = the survey photo with the layout drawing)
+// photos of every stage for the list layout (a photo belongs to the stage in which it first appears)
 $byStage = array_fill(0, $total, []);
 foreach ($frames as $fi => $f) { $byStage[min($total - 1, (int) floor($f['from'] + 0.001))][] = $fi; }
-$reused = [];
-foreach ($byStage as $si => $ids) {
-    if ($ids === []) {
-        foreach ($frames as $fi => $f) { if ($f['from'] < $si && $f['to'] > $si) { $byStage[$si] = [$fi]; $reused[$si] = true; break; } }
-    }
-}
 ?>
 <section class="jr" id="journey" aria-label="<?= e(t('journey.label')) ?>" data-journey data-intro="<?= $intro ?>"
     style="--jr-vh-desktop: 700vh; --jr-vh-tablet: 620vh">
     <div class="jr-stage" data-stage>
         <div class="jr-frames" aria-hidden="true">
             <?php foreach ($frames as $i => $f): ?>
-                <figure class="jr-frame" data-frame data-from="<?= e((string) $f['from']) ?>" data-to="<?= e((string) $f['to']) ?>" data-by="<?= e($f['credit']) ?>"
+                <figure class="jr-frame<?= ($f['fit'] ?? '') === 'contain' ? ' jr-frame--portrait' : '' ?>" data-frame data-from="<?= e((string) $f['from']) ?>" data-to="<?= e((string) $f['to']) ?>" data-by="<?= e($f['credit']) ?>"
                     style="--zoom: <?= e((string) $f['zoom']) ?>; --dx: <?= (int) $f['dx'] ?>; --pos-d: <?= e($f['pos_d']) ?>; --pos-m: <?= e($f['pos_m']) ?>">
-                    <?= img($f['image'], '', $i === 0
-                        ? ['priority' => true, 'loading' => 'eager', 'sizes' => '100vw']
-                        : ['defer' => true, 'loading' => 'eager', 'sizes' => '100vw']) ?>
+                    <?php if (($f['fit'] ?? '') === 'contain'): /* portrait photo: whole, over a blurred copy of itself */ ?>
+                        <?= img($f['image'], '', ['defer' => true, 'loading' => 'eager', 'sizes' => '56vh', 'class' => 'jr-bg']) ?>
+                        <?= img($f['image'], '', ['defer' => true, 'loading' => 'eager', 'sizes' => '56vh', 'class' => 'jr-fg']) ?>
+                    <?php else: ?>
+                        <?= img($f['image'], '', $i === 0
+                            ? ['priority' => true, 'loading' => 'eager', 'sizes' => '100vw']
+                            : ['defer' => true, 'loading' => 'eager', 'sizes' => '100vw']) ?>
+                    <?php endif; ?>
                 </figure>
             <?php endforeach; ?>
         </div>
@@ -142,7 +140,7 @@ foreach ($byStage as $si => $ids) {
                 <li class="jr-card" id="jr-s<?= $i + 1 ?>" data-card="<?= $i ?>">
                     <div class="jr-pics" data-n="<?= count($ids) ?>">
                         <?php $prevCredit = null; foreach ($ids as $fi): $f = $frames[$fi]; ?>
-                            <figure<?= isset($reused[$i]) ? ' class="is-reused"' : '' ?>>
+                            <figure style="--fp: <?= e($f['pos_m']) ?>">
                                 <?= img($f['image'], $f['alt'], ['sizes' => count($ids) === 1 || $fi === $ids[0] && count($ids) === 3 ? '(min-width: 600px) 80vw, 94vw' : '(min-width: 600px) 40vw, 46vw', 'loading' => 'lazy']) ?>
                                 <?php if ($f['credit'] !== $prevCredit): ?><figcaption><?= e(t('journey.photo')) ?>: <?= e($f['credit']) ?></figcaption><?php endif; ?>
                             </figure>

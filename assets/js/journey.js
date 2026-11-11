@@ -31,7 +31,7 @@
   var H = 0.14;                                                       // half width of a photo crossfade, in stage units
 
   var frames = Array.prototype.slice.call(root.querySelectorAll('[data-frame]')).map(function (el) {
-    return { el: el, img: el.querySelector('img'), from: parseFloat(el.getAttribute('data-from')), to: parseFloat(el.getAttribute('data-to')),
+    return { el: el, imgs: Array.prototype.slice.call(el.querySelectorAll('img')), from: parseFloat(el.getAttribute('data-from')), to: parseFloat(el.getAttribute('data-to')),
       credit: el.getAttribute('data-by') || '', a: -1, t: -1, off: false };
   });
   var sheets = sheetEls.map(function (el) {
@@ -67,7 +67,7 @@
       covered = i < frames.length - 1 && frames[i + 1].na >= 0.999;
       var off = f.na < 0.002 || covered;
       if (off !== f.off) { f.off = off; f.el.classList.toggle('is-off', off); }
-      if (u > f.from - 1.3 && u < f.to + 0.5) hydrate(f.img);   // load photos just in time, one stage ahead
+      if (u > f.from - 1.3 && u < f.to + 0.5) f.imgs.forEach(hydrate);   // load photos just in time, one stage ahead
     }
     // photo credit of the photo that is mostly visible
     var top = 0;
@@ -199,9 +199,9 @@
   // the other photos are fetched once the first one is on screen and the page is idle (the first stages are close)
   var idle = window.requestIdleCallback || function (f) { setTimeout(f, 800); };
   function afterLoad(fn) { if (document.readyState === 'complete') idle(fn); else window.addEventListener('load', function () { idle(fn); }, { once: true }); }
-  afterLoad(function () { if (mode === 'scroll') { hydrate(frames[1] && frames[1].img); } });
+  afterLoad(function () { if (mode === 'scroll') { if (frames[1]) frames[1].imgs.forEach(hydrate); } });
   ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (ev) {
-    window.addEventListener(ev, function () { if (mode === 'scroll') { hydrate(frames[1] && frames[1].img); hydrate(frames[2] && frames[2].img); } }, { once: true, passive: true });
+    window.addEventListener(ev, function () { if (mode === 'scroll') { if (frames[1]) frames[1].imgs.forEach(hydrate); if (frames[2]) frames[2].imgs.forEach(hydrate); } }, { once: true, passive: true });
   });
 
   /* ------------------------------------------------------------------ list layout: 01-07 bar follows the card on screen */
