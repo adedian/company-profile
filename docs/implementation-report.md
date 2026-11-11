@@ -258,3 +258,7 @@ Notes: the few accessibility points below 100 were colour-contrast samples taken
 - Leads are stored in `storage/leads/*.jsonl`; e-mail delivery needs `send_mail` + SMTP on production.
 - Blog posts still link to WordPress; no detail pages for projects (no source material for them), so the project explorer is an in-page viewer.
 - Not tested on real phones or Safari.
+
+## Update 2026-11-11: opening replaced
+
+The WebGL factory opening described above (`factory-sim.*`, `hme-world*.js`) was removed. The home opening is now the photographic Solar PV installation journey (`journey.*`, see `docs/design-system.md`). The sections above that describe the 3D engine are kept as history only.

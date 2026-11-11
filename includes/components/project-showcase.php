@@ -65,5 +65,5 @@ $charts = ['industri' => [$cats['industri'], 'MWp'], 'komersial' => [$cats['kome
             </section>
         <?php endforeach; ?>
     </div>
-    <p class="pf-foot"><span><?= e($h['projects']['source']) ?></span><a class="btn btn-ghost" href="<?= e(url('company-profile/')) ?>"><?= e($h['projects']['link']) ?></a></p>
+    <p class="pf-foot"><span><?= e($h['projects']['source']) ?></span><a class="btn btn-ghost" href="<?= e(url('portfolio/')) ?>"><?= e($h['projects']['link']) ?></a></p>
 </div>

@@ -67,3 +67,13 @@ The site had accumulated the usual template tells; this pass removes them withou
 - **Depth**: one soft shadow (`--shadow-card`) everywhere; hover = 2px lift, no heavy blue shadow.
 - **Ornament**: the floating hexagons behind page heroes and CTAs, the glow orbs (CTA, savings card) and the hexagon bullet before every eyebrow are gone. The hexagon stays where it means something: logo, step numbers, list bullets, the "since" badge.
 - **Motion**: reveals 14-16px / .6s (was 36-48px / .95s), stagger 60ms, no per-word slide on section headings (the page title keeps it), magnetic buttons off, hovers never tilt, slide or zoom beyond 2%.
+
+## Home opening: Solar PV installation journey
+
+Replaces the 3D factory scene (removed; it read as toy blocks). One big sticky real-photo stage, seven project stages: site survey, engineering and planning, installation preparation, panel installation, electrical installation, commissioning, real-time monitoring.
+
+- **Files**: `includes/components/journey.php` (+ `journey-sheet.php`), `includes/data/journey.php` (+ `translations/data/en/journey.php`), `assets/css/journey.css`, `assets/js/journey.js`.
+- **Motion**: scroll position is the only clock. The script writes `--a` / `--t` on each photo (crossfade and a 2-7 % push-in), `--sp` on each side sheet (ticks, drawing, progress) and `--i` / `--dim` on the stage. No object animates on its own; panels never grow, jump or spin.
+- **Photos**: real HME project photos only, with the project named on screen. Swap or add photos in the `frames` list of the data file (`from` / `to` are in stage units 0-7).
+- **Demo data**: the dashboard of stage 7 is a simulated day of a fictional 1,000 kWp plant, labelled DEMO on screen; it is not production data of any HME plant.
+- **Layouts**: wide screens scrub; at 1000 px and below the stage is shorter and the text sits at the bottom; at 760 px and below, with `prefers-reduced-motion` or without JS, the same stages are a plain vertical list with a sticky 01-07 bar (no sticky photo, no scroll effects). Scroll is never locked; "Skip the animation" jumps to the next section.

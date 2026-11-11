@@ -38,9 +38,9 @@ Indonesian is the default language. English lives under `/en/`. Both versions ar
 | What | File(s) |
 | --- | --- |
 | UI strings used by templates, forms, JS (`t('nav.home')`) | `includes/translations/id.php`, `includes/translations/en.php` (flat keys, same keys in both) |
-| Content (home, company data, hero, simulation captions, navigation/footer, page meta, blog listing) | `includes/data/*.php` = structure + original wording; `includes/translations/data/{id,en}/<name>.php` = text per language, merged over the base with `data('<name>')` |
+| Content (home, company data, hero, journey stages, navigation/footer, page meta, blog listing) | `includes/data/*.php` = structure + original wording; `includes/translations/data/{id,en}/<name>.php` = text per language, merged over the base with `data('<name>')` |
 | Strings needed by JavaScript | `js.*` keys, printed as JSON in the footer (`#hme-i18n`) and read through `window.hmeI18n` |
-| 3D opening callouts | `sim.callout.01-12`, passed to the WebGL scene through `data-callouts` |
+| Home opening (installation journey): stages, side sheets, photo alt text, closing call to action | `includes/data/journey.php` (Indonesian) + `includes/translations/data/en/journey.php`; the few labels (`journey.*`, `cat.*`) are flat keys |
 | Company Profile presentation (iframe) | `assets/company-profile/presentation/i18n.js` + `i18n-en.js`, switched on by `?lang=en` |
 | Language helpers | `includes/language.php` (`t()`, `data()`, `num()`, `lang_boot()`, `prod_page_url()`) |
 | Switcher markup | `includes/components/language-switcher.php` (+ CSS in `assets/css/style.css`, JS in `assets/js/interactions.js`) |

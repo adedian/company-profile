@@ -30,7 +30,7 @@ $rows = [
         <p class="page-lead"><?= e(t('products.hero_lead_1')) ?><br><?= e(t('products.hero_lead_2')) ?></p>
         <div class="hero-cta"><a class="btn btn-amber" href="<?= e(url('contact/')) ?>" data-magnetic><?= e(t('products.contact_cta')) ?> <?= arrow_icon() ?></a></div>
         <div class="page-hero-chips" aria-label="<?= e(t('products.jump')) ?>">
-            <a href="#residential"><?= e(t('sim.cat.residential')) ?></a><a href="#commercial"><?= e(t('sim.cat.commercial')) ?></a><a href="#industrial"><?= e(t('sim.cat.industrial')) ?></a><a href="#sistem">On-Grid · Off-Grid · Hybrid</a><a href="#layanan"><?= e(t('products.chip_services')) ?></a>
+            <a href="#residential"><?= e(t('cat.residential')) ?></a><a href="#commercial"><?= e(t('cat.commercial')) ?></a><a href="#industrial"><?= e(t('cat.industrial')) ?></a><a href="#sistem">On-Grid · Off-Grid · Hybrid</a><a href="#layanan"><?= e(t('products.chip_services')) ?></a>
         </div>
     </div>
 </section>

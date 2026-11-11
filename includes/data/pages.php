@@ -6,7 +6,7 @@
  */
 $name = cfg('site_name');
 $up = 'https://hexamultienergi.com/wp-content/uploads/';
-$opening = (require INC . '/data/hero-tour.php')['opening'] ?? 'simulation';
+$opening = (require INC . '/data/hero-tour.php')['opening'] ?? 'journey';
 
 return [
     '' => ['template' => 'home', 'meta' => [
@@ -17,8 +17,8 @@ return [
         'body_class' => 'page-home',
         'assets' => $opening === 'tour'
             ? ['css' => ['css/home.css'], 'css_defer' => ['css/sections.css'], 'js' => ['js/solar-tour.js', 'js/solar-ui.js']]
-            : ['css' => ['css/home.css', 'css/factory-sim.css'], 'css_defer' => ['css/sections.css'], 'js' => ['js/factory-sim.js', 'js/solar-ui.js']],
-    ] + ($opening === 'tour' ? ['preload_image' => 'whatsapp-image-2025-02-18-at-05-33-49-1-scaled'] : [])],
+            : ['css' => ['css/home.css', 'css/journey.css'], 'css_defer' => ['css/sections.css'], 'js' => ['js/journey.js', 'js/solar-ui.js']],
+    ] + ['preload_image' => $opening === 'tour' ? 'whatsapp-image-2025-02-18-at-05-33-49-1-scaled' : 'hme-peihai-03']],
     'products' => ['template' => 'products', 'meta' => [
         'key' => 'products', 'path' => 'products/', 'body_class' => 'has-hero', 'assets' => ['css' => ['css/sections.css'], 'js' => ['js/solar-ui.js']],
         'title' => 'Products - ' . $name,

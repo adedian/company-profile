@@ -12,8 +12,8 @@
  *          prefers reduced motion). If no file exists the photo tour is used. See assets/hero/README.txt.
  */
 return [
-    // Home opening: 'simulation' (scroll-driven solar PV in a factory) or 'tour' (photo/video tour)
-    'opening' => 'simulation',
+    // Home opening: 'journey' (scroll-driven Solar PV installation journey, includes/data/journey.php) or 'tour' (photo/video tour)
+    'opening' => 'journey',
 
     'eyebrow'   => 'CLEAN ENERGY. REAL IMPACT.',
     'headline'  => ['Powering the Future,', 'One Sunlit Surface at a Time.'],
