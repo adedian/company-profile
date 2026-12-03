@@ -13,7 +13,6 @@
     /* header, nav, chrome */
     ['Navigasi bab', 'Chapter navigation'], ['Tentang', 'About'], ['Struktur', 'Structure'], ['Panel', 'Panels'], ['Sistem', 'Systems'],
     ['Layanan', 'Services'], ['Skema', 'Schemes'], ['Portofolio', 'Portfolio'], ['Kontak', 'Contact'],
-    ['Download 1 file HTML, bisa dibuka offline', 'Download 1 HTML file, works offline'],
     ['Mulai presentasi layar penuh', 'Start fullscreen presentation'],
     ['Lompat ke bab', 'Jump to chapter'], ['Tekan', 'Press'], ['untuk pindah bab', 'to switch chapters'],
     ['Slide sebelumnya', 'Previous slide'], ['Slide berikutnya', 'Next slide'], ['Keluar dari presentasi (Esc)', 'Exit presentation (Esc)'],
