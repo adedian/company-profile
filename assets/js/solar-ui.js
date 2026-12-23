@@ -154,8 +154,13 @@
       if (hoverOk) nodes[k].addEventListener('mouseenter', function () { select(k); });
     });
 
-    if ('ResizeObserver' in window) new ResizeObserver(draw).observe(board);
-    else window.addEventListener('resize', draw);
+    var drawRaf = 0;
+    var scheduleDraw = function () {
+      if (drawRaf) return;
+      drawRaf = requestAnimationFrame(function () { drawRaf = 0; draw(); });
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(scheduleDraw).observe(board);
+    else window.addEventListener('resize', scheduleDraw);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (en) { root.classList.toggle('is-paused', !en[0].isIntersecting); }).observe(root);
     }

@@ -39,7 +39,7 @@
       show(entry.target);
       io.unobserve(entry.target);
     });
-  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+  }, { rootMargin: '0px 0px -4% 0px', threshold: 0.04 });
 
   var vh = window.innerHeight || document.documentElement.clientHeight;
   els.forEach(function (el) {

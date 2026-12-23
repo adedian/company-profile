@@ -3,9 +3,9 @@
 <?php
 $s = site();
 $socialIcons = [
-    'Facebook'  => '<path d="M14 8.5h3V4.5h-3a4 4 0 0 0-4 4V11H7v4h3v6h4v-6h3l1-4h-4V9c0-.3.2-.5.5-.5z"/>',
-    'Instagram' => '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/>',
-    'Linkedin'  => '<path d="M5 9.5h3.2V20H5zM6.6 4.4a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM10.6 9.5h3v1.5c.6-1 1.8-1.7 3.3-1.7 3.1 0 3.8 2 3.8 4.7V20h-3.2v-5.2c0-1.3-.3-2.4-1.7-2.4s-2 1-2 2.4V20h-3.2z"/>',
+    'facebook'  => '<path d="M14 8.5h3V4.5h-3a4 4 0 0 0-4 4V11H7v4h3v6h4v-6h3l1-4h-4V9c0-.3.2-.5.5-.5z"/>',
+    'instagram' => '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/>',
+    'linkedin'  => '<path d="M5 9.5h3.2V20H5zM6.6 4.4a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM10.6 9.5h3v1.5c.6-1 1.8-1.7 3.3-1.7 3.1 0 3.8 2 3.8 4.7V20h-3.2v-5.2c0-1.3-.3-2.4-1.7-2.4s-2 1-2 2.4V20h-3.2z"/>',
 ];
 if (empty($GLOBALS['page']['hide_footer'])): ?>
 <footer class="site-footer">
@@ -18,9 +18,9 @@ if (empty($GLOBALS['page']['hide_footer'])): ?>
             <p><?= e($s['tagline']) ?></p>
             <p><a class="btn btn-amber btn-sm" href="<?= e(url('contact/')) ?>" data-magnetic><?= e(t('footer.cta')) ?> <?= arrow_icon() ?></a></p>
             <ul class="social" aria-label="<?= e(t('footer.social')) ?>">
-                <?php foreach ($s['social'] as $soc): ?>
+                <?php foreach ($s['social'] as $soc): $socKey = strtolower($soc['label']); ?>
                     <li><a href="<?= e($soc['href']) ?>" target="_blank" rel="noopener" aria-label="<?= e($soc['label']) ?>">
-                        <svg viewBox="0 0 24 24" width="20" height="20" fill="<?= $soc['label'] === 'Instagram' ? 'none' : 'currentColor' ?>" stroke="<?= $soc['label'] === 'Instagram' ? 'currentColor' : 'none' ?>" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><?= $socialIcons[$soc['label']] ?? '' ?></svg>
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="<?= $socKey === 'instagram' ? 'none' : 'currentColor' ?>" stroke="<?= $socKey === 'instagram' ? 'currentColor' : 'none' ?>" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><?= $socialIcons[$socKey] ?? '' ?></svg>
                         <span><?= e($soc['label']) ?></span></a></li>
                 <?php endforeach; ?>
             </ul>

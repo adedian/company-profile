@@ -17,7 +17,7 @@ return [
     'nav.menu'         => 'Menu',
     'nav.primary'      => 'Primary',
     'nav.open_submenu' => 'Open {item} submenu',
-    'nav.whatsapp'     => 'WHATSAPP',
+    'nav.whatsapp'     => 'WhatsApp',
     'nav.home'         => 'Home',
     'lang.button_label' => 'Language: {language}. Change language',
     'lang.menu_label'  => 'Choose language',

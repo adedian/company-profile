@@ -38,11 +38,11 @@
 @keyframes rv-clip { from { opacity: 0; clip-path: inset(0 0 100% 0 round 14px); transform: translate3d(0, 18px, 0); } to { clip-path: inset(0 0 0 0 round 14px); } }
 .is-visible.reveal-clip { animation: rv-clip 1.05s var(--ease-reveal) backwards; animation-delay: calc(var(--i, 0) * var(--stagger)); }
 
-/* ---------- navbar: shadow + denser background after scrolling ---------- */
-.site-header { transition: background-color var(--dur-micro) ease, box-shadow var(--dur-micro) ease; }
+/* ---------- navbar: solid rich navy + shadow after scrolling ---------- */
+.site-header { transition: background-color var(--dur-micro) ease, box-shadow var(--dur-micro) ease, border-color var(--dur-micro) ease; }
 .site-header.is-scrolled {
-  background: color-mix(in srgb, var(--color-primary-deep) 98%, transparent);
-  box-shadow: 0 10px 30px -14px rgba(3, 14, 26, .65);
+  background: rgba(8, 34, 61, .98);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .08), 0 12px 32px -16px rgba(3, 14, 26, .75);
 }
 @supports (animation-timeline: scroll()) {
   .scroll-progress { animation: progress-grow linear both; animation-timeline: scroll(root); }
@@ -64,14 +64,14 @@
 .benefit { transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro); }
 .benefit:hover { box-shadow: 0 10px 24px -14px rgba(10, 48, 85, .26); }
 
-.chips li { transition: border-color .3s, background-color .3s, transform .3s var(--ease-out); }
-.chips li:hover { border-color: var(--color-accent); transform: translateX(0); }
+.chips li { transition: border-color .3s, background-color .3s, transform .3s var(--ease-out), box-shadow .3s; }
+.chips li:hover { border-color: var(--color-accent); transform: translateY(-2px); }
 
-.hex-list li { transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro); }
-.hex-list li:hover { transform: translateX(0); background: rgba(255, 255, 255, .12); }
+.hex-list li { transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro), border-color var(--dur-micro); }
+.hex-list li:hover { transform: translateX(4px); background: rgba(255, 255, 255, .13); }
 
-.post { transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro); }
-.post:hover { box-shadow: 0 10px 24px -14px rgba(10, 48, 85, .26); }
+.post { transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro), border-color var(--dur-micro); }
+.post:hover { box-shadow: var(--shadow-card-hover); border-color: rgba(16, 70, 116, .18); }
 
 .nav-link { transition: color var(--dur-micro), background-color var(--dur-micro), box-shadow var(--dur-micro); }
 .photo-card img, .tab-media img { transition: transform .8s var(--ease-out); }

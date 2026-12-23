@@ -6,11 +6,13 @@
 /* ---------- transparent navbar on top of the tour ---------- */
 .page-home .site-header {
   position: fixed; left: 0; right: 0; top: 0;
-  background: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+  background: linear-gradient(180deg, rgba(6, 22, 40, .55) 0%, rgba(6, 22, 40, 0) 100%);
+  box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
 }
 .page-home .site-header.is-scrolled {
-  background: color-mix(in srgb, var(--color-primary-deep) 97%, transparent);   /* no backdrop blur: the page behind it is a live WebGL canvas */
-  box-shadow: 0 10px 30px -14px rgba(3, 14, 26, .65);
+  background: rgba(8, 34, 61, .98);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .09), 0 12px 32px -16px rgba(3, 14, 26, .75);
 }
 .page-home .site-header .nav-link:not(.is-active):not(:hover) { color: rgba(255, 255, 255, .9); }
 @media (max-width: 1040px) {
@@ -56,12 +58,12 @@
   gap: 20px; padding-top: calc(var(--header-h) + 24px); padding-bottom: 170px;
 }
 .tour-logo { width: 60px; height: auto; filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .35)); }
-.tour-eyebrow { font-weight: 700; font-size: .82rem; letter-spacing: .24em; color: var(--color-accent-bright); }
-.tour-title { font-size: clamp(2.5rem, 5.7vw, 5.2rem); line-height: 1; letter-spacing: -.035em; font-weight: 800; max-width: 22ch; text-wrap: balance; }
-.tour-line { display: block; overflow: hidden; padding-bottom: .08em; }
+.tour-eyebrow { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--color-accent-bright); text-transform: uppercase; }
+.tour-title { font-size: clamp(2.3rem, 5.2vw, 4.6rem); line-height: 1.06; letter-spacing: -.03em; font-weight: 800; max-width: 22ch; text-wrap: balance; }
+.tour-line { display: block; overflow: visible; padding-bottom: .04em; }
 .tour-line > span { display: block; }
-.tour-sub { max-width: 52ch; font-size: clamp(1.02rem, 1.7vw, 1.28rem); line-height: 1.55; color: #e4eef8; }
-.tour-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.tour-sub { max-width: 50ch; font-size: clamp(1rem, 1.5vw, 1.18rem); line-height: 1.6; color: rgba(232, 241, 250, .92); }
+.tour-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
 
 /* Bottom bar: caption | progress | scroll cue */
 .tour-bar {
@@ -99,20 +101,20 @@ html:not(.js) .tour-progress { display: none; }
 .tour.has-video .tour-scene img { animation: none; }
 .tour.has-video .tour-progress, .tour.has-video .tour-count { display: none; }
 
-/* ---------- opening sequence (A: reveal, B: tour, C: scroll exit) ---------- */
-@keyframes tour-open { from { filter: blur(7px); transform: scale(1.06); } to { filter: blur(0); transform: none; } }
-@keyframes tour-in-up { from { opacity: 0; transform: translate3d(0, 28px, 0); } }
+/* ---------- opening sequence (crisp, fast reveal so headline & CTA appear immediately) ---------- */
+@keyframes tour-open { from { filter: blur(4px); transform: scale(1.04); } to { filter: blur(0); transform: none; } }
+@keyframes tour-in-up { from { opacity: 0; transform: translate3d(0, 14px, 0); } }
 @keyframes tour-in-fade { from { opacity: 0; } }
-@keyframes tour-line-in { from { transform: translate3d(0, 105%, 0); } }
-.tour-scenes { animation: tour-open 1.7s var(--ease-out, cubic-bezier(.2, .7, .2, 1)) both; }
-.tour-logo { animation: tour-in-fade .9s ease .15s both; }
-.tour-eyebrow { animation: tour-in-up .8s var(--ease-out, ease) .35s both; }
-.tour-line > span { animation: tour-line-in .95s var(--ease-out, cubic-bezier(.2, .7, .2, 1)) both; }
-.tour-line:nth-child(1) > span { animation-delay: .5s; }
-.tour-line:nth-child(2) > span { animation-delay: .68s; }
-.tour-sub { animation: tour-in-up .8s var(--ease-out, ease) .95s both; }
-.tour-cta { animation: tour-in-up .8s var(--ease-out, ease) 1.15s both; }
-.tour-bar { animation: tour-in-fade 1s ease 1.4s both; }
+@keyframes tour-line-in { from { opacity: 0; transform: translate3d(0, 16px, 0); } }
+.tour-scenes { animation: tour-open 1.1s var(--ease-out, cubic-bezier(.2, .7, .2, 1)) both; }
+.tour-logo { animation: tour-in-fade .5s ease .02s both; }
+.tour-eyebrow { animation: tour-in-up .48s var(--ease-out, ease) .04s both; }
+.tour-line > span { animation: tour-line-in .55s var(--ease-out, cubic-bezier(.2, .7, .2, 1)) both; }
+.tour-line:nth-child(1) > span { animation-delay: .08s; }
+.tour-line:nth-child(2) > span { animation-delay: .15s; }
+.tour-sub { animation: tour-in-up .5s var(--ease-out, ease) .2s both; }
+.tour-cta { animation: tour-in-up .5s var(--ease-out, ease) .26s both; }
+.tour-bar { animation: tour-in-fade .55s ease .32s both; }
 
 /* C: exit while scrolling (CSS scroll-driven; browsers without it simply scroll normally) */
 @supports (animation-timeline: scroll()) {

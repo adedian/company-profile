@@ -55,13 +55,14 @@
   function runCounter(el) {
     var end = parseFloat(el.getAttribute('data-count'));
     if (isNaN(end)) return;
-    if (reduce || !window.requestAnimationFrame) { el.textContent = fmt(el, end); return; }
-    var t0 = null, dur = 1500;
+    if (reduce || !window.requestAnimationFrame || el.getAttribute('data-fmt') === 'raw') { el.textContent = fmt(el, end); return; }
+    var start = end >= 100 ? Math.round(end * 0.35) : 0;
+    var t0 = null, dur = 820;
     function step(ts) {
       if (t0 === null) t0 = ts;
       var k = Math.min(1, (ts - t0) / dur);
       var eased = 1 - Math.pow(1 - k, 3);
-      el.textContent = fmt(el, end * eased);
+      el.textContent = fmt(el, start + (end - start) * eased);
       if (k < 1) requestAnimationFrame(step); else el.textContent = fmt(el, end);
     }
     requestAnimationFrame(step);
@@ -70,8 +71,11 @@
     if ('IntersectionObserver' in window && !reduce) {
       var cio = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) { if (en.isIntersecting) { runCounter(en.target); cio.unobserve(en.target); } });
-      }, { threshold: 0.6 });
-      counters.forEach(function (el) { el.textContent = fmt(el, 0); cio.observe(el); });
+      }, { threshold: 0.2 });
+      counters.forEach(function (el) {
+        if (el.getAttribute('data-fmt') !== 'raw') el.textContent = fmt(el, 0);
+        cio.observe(el);
+      });
     } else {
       counters.forEach(function (el) { runCounter(el); });
     }

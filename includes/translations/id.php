@@ -19,7 +19,7 @@ return [
     'nav.menu'         => 'Menu',
     'nav.primary'      => 'Utama',
     'nav.open_submenu' => 'Buka submenu {item}',
-    'nav.whatsapp'     => 'WHATSAPP',
+    'nav.whatsapp'     => 'WhatsApp',
     'nav.home'         => 'Beranda',
     'lang.button_label' => 'Bahasa: {language}. Ganti bahasa',
     'lang.menu_label'  => 'Pilih bahasa',
