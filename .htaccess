@@ -10,6 +10,7 @@ DirectoryIndex index.php
     RewriteRule ^(includes|storage|docs|pages|handlers|tools)(/|$) - [F,L]
     RewriteRule ^(config|config\.local|config\.example)\.php$ - [F,L]
     RewriteRule (^|/)\.(git|env|ht) - [F,L]
+    RewriteRule ^(AGENTS|CLAUDE|GEMINI)\.md$ - [F,L]
 
     # Real files/folders are served as-is, everything else goes to the router
     RewriteCond %{REQUEST_FILENAME} !-f
