@@ -20,10 +20,10 @@ $storyImages = [
 ];
 ?>
 
-<!-- ============================ OPENING: scroll-driven Solar PV installation journey (or photo tour, see hero-tour.php) ============================ -->
+<!-- ============================ OPENING: live factory hero with weather modes (or journey / photo tour, see hero-tour.php) ============================ -->
 <?php
 $opening = (require INC . '/data/hero-tour.php')['opening'] ?? 'journey';
-require INC . ($opening === 'tour' ? '/components/tour-hero.php' : '/components/journey.php');
+require INC . '/components/' . (['energy' => 'energy-hero.php', 'tour' => 'tour-hero.php'][$opening] ?? 'journey.php');
 ?>
 
 <!-- ============================ TICKER + HIGHLIGHTS ============================ -->

@@ -15,10 +15,12 @@ return [
         'description' => 'Perusahaan yang bergerak di bidang konsultasi dan instalasi energi terbarukan. PLTS Surabaya area Citraland Surabaya.',
         'og_image' => $up . '2026/03/WhatsApp-Image-2025-09-09-at-14.05.26-2-scaled.jpeg',
         'body_class' => 'page-home',
-        'assets' => $opening === 'tour'
+        'assets' => $opening === 'energy'
+            ? ['css' => ['css/home.css', 'css/energy.css'], 'css_defer' => ['css/sections.css'], 'js' => ['js/energy.js', 'js/solar-ui.js']]
+            : ($opening === 'tour'
             ? ['css' => ['css/home.css'], 'css_defer' => ['css/sections.css'], 'js' => ['js/solar-tour.js', 'js/solar-ui.js']]
-            : ['css' => ['css/home.css', 'css/journey.css'], 'css_defer' => ['css/sections.css'], 'js' => ['js/journey.js', 'js/solar-ui.js']],
-    ] + ['preload_image' => $opening === 'tour' ? 'whatsapp-image-2025-02-18-at-05-33-49-1-scaled' : 'hme-peihai-03']],
+            : ['css' => ['css/home.css', 'css/journey.css'], 'css_defer' => ['css/sections.css'], 'js' => ['js/journey.js', 'js/solar-ui.js']]),
+    ] + ['preload_image' => $opening === 'energy' ? null : ($opening === 'tour' ? 'whatsapp-image-2025-02-18-at-05-33-49-1-scaled' : 'hme-peihai-03')]],
     'products' => ['template' => 'products', 'meta' => [
         'key' => 'products', 'path' => 'products/', 'body_class' => 'has-hero', 'assets' => ['css' => ['css/sections.css'], 'js' => ['js/solar-ui.js']],
         'title' => 'Products - ' . $name,

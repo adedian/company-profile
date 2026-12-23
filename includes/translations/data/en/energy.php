@@ -1,0 +1,35 @@
+<?php
+/** English text for includes/data/energy.php. */
+return [
+    'modes' => [
+        'sun'    => ['label' => 'Daytime',  'story' => 'The panels cover the factory. The surplus charges the battery and goes to PLN under the export rules in force.'],
+        'rain'   => ['label' => 'Rain',     'story' => 'The panels keep working. The battery is at its reserve limit, so PLN covers the rest automatically.'],
+        'night'  => ['label' => 'Night',    'story' => 'The panels stop. The battery supplies the factory, so no power is taken from PLN.'],
+        'outage' => ['label' => 'PLN down', 'story' => 'The hybrid system switches to panels and battery, and the factory stays on.'],
+    ],
+    'ui' => [
+        'label'    => 'Simulation of solar power flow in a factory',
+        'alt'      => 'Illustration of a factory with rooftop solar panels, inverter, battery and a connection to the PLN grid',
+        'switch'   => 'Choose the weather condition',
+        'note'     => 'Hybrid system illustration · simulated figures',
+        'pv'       => 'Solar panels',
+        'pv_on'    => '{n} kW produced',
+        'pv_off'   => 'No sunlight',
+        'load'     => 'Factory',
+        'load_on'  => '{n} kW in use',
+        'inv'      => 'Inverter & battery',
+        'inv_chg'  => 'Charging {n} kW',
+        'inv_dis'  => 'Battery supplies {n} kW',
+        'inv_run'  => 'Supplying · reserve',
+        'meter'    => 'PLN kWh meter',
+        'm_imp'    => '{n} kW from PLN',
+        'm_exp'    => '{n} kW sent to PLN',
+        'm_idle'   => 'Standby, not used',
+        'm_out'    => 'PLN outage',
+        'k_pv'     => 'From panels',
+        'k_ac'     => 'To factory',
+        'k_dis'    => 'From battery',
+        'k_imp'    => 'From PLN',
+        'k_exp'    => 'Charging / to PLN',
+    ],
+];
